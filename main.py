@@ -12,15 +12,19 @@ import os
 
 LINE = "I renamed everything to data2 so the code is finally honest: I never understood what any of it did, and now neither can anyone else."
 
+OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+OUT = os.path.join(OUT_DIR, "entry.txt")
+
 
 def main():
     text = LINE.strip()
     if not 1 <= len(text) <= 200:
         raise SystemExit(f"line is {len(text)} chars, gate is 1-200")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as handle:
+    assert "\n" not in text and "\r" not in text, "line must be a single line"
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(OUT, "w", encoding="utf-8", newline="") as handle:
         handle.write(text)
-    print(f"wrote /output/entry.txt ({len(text)} chars)")
+    print(f"wrote {OUT} ({len(text)} chars)")
 
 
 if __name__ == "__main__":
